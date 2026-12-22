@@ -101,3 +101,106 @@ x64
 - MFA 등록 결과: 성공
 - 재로그린 테스트: 미확인
 - 보안 정보 기록: 하지 않음
+
+## 4. IAM 실습 사용자 생성 및 보안 설정
+
+### 4-1. IAM 사용자 생성
+
+- 사용자 이름: pink-panda-student
+- 콘솔 액세스: 활성화
+- 사용자 생성 결과: 성공
+- 최초 로그인: 성공
+- 초기 비밀번호 변경: 완료
+- 액세스 키: 생성하지 않음
+
+### 4-2. IAM 권한 정책
+- AmazonEC2FullAccess
+- AWSCloudShellFullAccess
+- AWSCloudTrail_ReadOnlyAccess
+- IAMUserChangePassword
+- AdministratorAccess: 부여하지 않음
+
+### 4-3. IAM 사용자 MFA 설정
+
+- MFA 디바이스: pink-panda-student-mfa
+- 인증 방식: 패스키 또는 보안 키
+- MFA 등록 결과: 성공
+- MFA 재로그인 테스트: 성공
+- 실습 리전: 서울 (ap-northeast-2)
+- 기존 루트 계정 MFA: 유지
+- 비밀번호 및 인증 정보: 기록하지 않음
+
+## 5. AWS CloudShell 실습
+
+### 5-1. CloudShell 실행 환경
+
+- 로그인 사용자: pink-panda-student
+- 실습 리전: 서울 (ap-northeast-2)
+- CloudShell 실행 결과: 성공
+- EC2 인스턴스: 생성 전
+- 액세스 키: 생성하지 않음
+
+### 5-2. AWS CLI 버전 확인
+
+명령어:
+
+```bash
+aws --version
+```
+
+실행 결과:
+
+```text
+실제 AWS CLI 버전 출력 내용
+```
+
+### 5-3. 현재 작업 폴더 확인
+
+명령어:
+
+```bash
+pwd
+```
+
+실행 결과:
+
+```text
+실제 작업 폴더 출력 내용
+```
+
+### 5-4. Linux 사용자 확인
+
+명령어:
+
+```bash
+whoami
+```
+
+실행 결과:
+
+```text
+실제 Linux 사용자 출력 내용
+```
+
+### 5-5. AWS IAM 사용자 확인
+
+명령어:
+
+```bash
+aws sts get-caller-identity
+```
+
+실행 결과 (식별 정보 마스킹):
+
+
+```json
+{
+  "UserId": "********",
+  "Account": "************",
+  "Arn": "arn:aws:iam::************:user/pink-panda-student"
+}
+```
+
+- IAM 사용자 확인: 성공
+- 계정 식별 정보: 보안을 위해 마스킹
+- CloudShell 실습 결과: 정상
